@@ -237,6 +237,23 @@ function softwareRenderer(){
     const u=(col+.5-w*.5)*scale,dx=u*cy-forward*sy,dz=-forward*cy-u*sy;
     const tx=((dx>0?exitWall:0)-x)/dx,tz=((dz>0?0:-21.05)-z)/dz;
     let dist=Math.min(tx,tz,vertical);
+    // Rays entering the doorway continue to the recess, jambs or curtain.
+    let exitSurface=0;
+    if(x>=exitWall||dist===tx&&dx>0){
+     const gate=(exitWall-x)/dx,b=-z-gate*dz;
+     if(x>=exitWall||b>jamb&&b<end&&eye+dy*gate<8.5){
+      const side=dz>0?(-jamb-z)/dz:(-end-z)/dz;
+      const far=dx>0?(28.58-x)/dx:Infinity;
+      const cap=dy>0?(8.5-eye)/dy:vertical;
+      const drape=(recess-x)/dx,across=-z-dz*drape;
+      const curtain=drape>0&&across>=cloth&&across<=end?drape:Infinity;
+      const next=Math.min(side,far,cap,curtain);
+      if(dx>0||next<gate){
+       dist=next;
+       exitSurface=next===curtain?1:next===cap?2:3;
+      }
+     }
+    }
     const dot=X*dx+Z*dz,ll=dx*dx+dz*dz;
     const t=(Math.sqrt(dot*dot+ll*D)-dot)/ll;
     const y=eye+dy*t;
@@ -253,7 +270,9 @@ function softwareRenderer(){
     }
     let A=x+dist*dx,B=-z-dist*dz,H=eye+dy*dist;
     let intensity;
-    if(dist===vertical){
+    if(exitSurface){
+     intensity=exitSurface===1?16+6*Math.cos((B-cloth)*9):exitSurface===2?34:46
+    }else if(dist===vertical){
      intensity=dy<0?36+Math.sin(A*19)*Math.sin(B*19)*3:76;
     }else{
      const along=tx<tz?B:A,edge=Math.abs(along%3.5-1.75);
@@ -477,15 +496,25 @@ onkeyup=e=>{let k=e.key.toLowerCase();if(names[k]||['w','a','s','d','q','e'].inc
 onblur=()=>{for(let k in keys)key(k,0);drag=null};
 for(let b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);key(b.dataset.key,1)};b.onlostpointercapture=()=>key(b.dataset.key,0)}
 for(let r of document.querySelectorAll('input'))r.onpointerup=()=>r.blur();
-const canvas=$('room');canvas.onpointerdown=e=>{panel(false);document.activeElement.blur();canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
-canvas.onpointermove=e=>{if(!drag)return;const sensitivity=2*halfAngle/innerWidth;yaw-=(e.clientX-drag[0])*sensitivity;pitch=clamp(pitch-(e.clientY-drag[1])*sensitivity,-1.45,1.45);drag=[e.clientX,e.clientY]};
-canvas.onlostpointercapture=()=>drag=null;
-let startTap;
-canvas.addEventListener('pointerdown',e=>startTap=[e.clientX,e.clientY]);
-canvas.addEventListener('pointerup',e=>{
- if(startTap&&document.body.classList.contains('clean')&&hypot(e.clientX-startTap[0],e.clientY-startTap[1])<4)toggleHud();
- startTap=null
-});
+const canvas=$('room');
+canvas.onpointerdown=e=>{
+ if(drag)return;
+ panel(false);document.activeElement.blur();canvas.setPointerCapture(e.pointerId);
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}
+};
+canvas.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const sensitivity=2*halfAngle/innerWidth;
+ yaw-=(e.clientX-drag.x)*sensitivity;
+ pitch=clamp(pitch-(e.clientY-drag.y)*sensitivity,-1.45,1.45);
+ drag.moved=true;drag.x=e.clientX;drag.y=e.clientY
+};
+canvas.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ if(!drag.moved&&document.body.classList.contains('clean'))toggleHud();
+ drag=null
+};
+canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
 window.addEventListener('wheel',e=>{
  if(e.ctrlKey||e.metaKey||e.target.closest('#panel,header,.bar'))return;
  e.preventDefault();
