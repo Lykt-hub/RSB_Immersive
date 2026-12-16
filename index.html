@@ -1,22 +1,22 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RSB / Screening room</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fffaf2;background:#191612;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--edge:clamp(16px,3vw,54px);--gold:#f5bf61;overflow:hidden;user-select:none}
-canvas,body:after{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}body:after{content:"";background:linear-gradient(#130c066e,transparent 20%,transparent 69%,#0b0804be);pointer-events:none}
-header,footer,aside,#error{position:fixed;z-index:2}header,footer{left:var(--edge);right:var(--edge)}header{top:3.6vh;display:flex;align-items:center;gap:10px}strong{display:flex;align-items:center;gap:15px;font-size:17px;font-weight:500;margin-right:auto;text-shadow:0 1px 6px #000}svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}strong svg{width:36px;height:30px;color:var(--gold)}
+*{box-sizing:border-box}body{margin:0;color:#fffaf2;background:#191612;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--edge:clamp(12px,1.7vw,28px);--dock:144px;--gold:#f5bf61;overflow:hidden;user-select:none}
+canvas,body:after{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#room:focus{outline:none}body:after{content:"";background:linear-gradient(#130c066e,transparent 20%,transparent 69%,#0b0804be);pointer-events:none}
+header,footer,aside,#error{position:fixed;z-index:2}header,footer{left:var(--edge);right:var(--edge)}header{top:var(--edge);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}strong{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;min-width:0;text-shadow:0 1px 6px #000}svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}strong svg{width:28px;height:24px;color:var(--gold)}
 button,.bar,aside{background:#29231caa;border:1px solid #fff2;border-radius:32px;backdrop-filter:blur(18px);color:inherit;font:inherit}button{cursor:pointer;padding:0 17px;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:43px;transition:background .18s}button:hover,button[aria-expanded=true]{background:#645342ee}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-footer{bottom:3.5vh}.bar,.hints,.hints span{display:flex;align-items:center;justify-content:center}.bar{gap:18px;padding:9px 21px;font-variant-numeric:tabular-nums;background:#251f18c7}.bar button{border:0;background:transparent;backdrop-filter:none;padding:0;width:36px}.bar button:hover{color:var(--gold)}.bar svg{width:25px;height:25px}.bar input{flex:1;min-width:20px}input{accent-color:var(--gold);cursor:pointer;margin:0}#seek{appearance:none;height:24px;background:linear-gradient(to right,var(--gold) var(--pct,0%),#98815b99 var(--pct,0%)) center/100% 4px no-repeat}#seek::-webkit-slider-thumb{appearance:none;background:var(--gold);height:15px;width:15px;border-radius:99px}
-.hints{gap:4vw;margin-bottom:3.8vh;text-shadow:0 1px 5px #000}.hints span{gap:13px}.hints svg{width:26px;height:35px}kbd,.keys button{border:1px solid #fff9;border-radius:5px;background:#1c150c66;padding:6px 11px;font:inherit}.keys{display:grid;grid-template-columns:repeat(3,24px);gap:3px}.keys button{width:24px;height:24px;padding:0;touch-action:none}.keys button:first-child{grid-column:2}.keys button:nth-child(2){grid-column:1}.keys button.active{color:#111;background:var(--gold)}
-aside{right:var(--edge);top:calc(3.6vh + 55px);width:min(310px,92vw);padding:22px;background:#211d18ee;border-radius:19px;line-height:1.6}aside input{width:100%;margin:14px 0}output{float:right;color:var(--gold)}aside div{display:flex;gap:8px;margin-top:9px}aside button{flex:1;height:36px;font-size:14px;padding:0 8px}aside p{font-size:13px;color:#ddd1bf;margin:16px 0 0}#error{top:40%;left:10%;right:10%;text-align:center;background:#191612;padding:20px}
-@media(max-width:700px){header button span,.space{display:none!important}header button{width:42px;padding:0}strong{font-size:14px;gap:8px}.bar{gap:7px;font-size:12px;padding:4px 10px}.bar button{width:28px}.bar svg{width:20px}.hints{font-size:13px;gap:24px}.keys{grid-template-columns:repeat(3,34px)}.keys button{height:34px;width:34px}}
-@media(max-height:550px){.hints{display:none}aside{max-height:72vh;overflow:auto}}
+footer{bottom:var(--edge);margin:auto;max-width:900px;font-size:13px}.bar,.hints,.hints span{display:flex;align-items:center;justify-content:center}.bar{gap:12px;padding:4px 14px;font-variant-numeric:tabular-nums;background:#251f18c7}.bar button{border:0;background:transparent;backdrop-filter:none;padding:0;width:34px;height:34px}.bar button:hover{color:var(--gold)}.bar svg{width:20px;height:20px}.bar input{flex:1;min-width:20px}input{accent-color:var(--gold);cursor:pointer;margin:0}#seek{appearance:none;height:24px;background:linear-gradient(to right,var(--gold) var(--pct,0%),#98815b99 var(--pct,0%)) center/100% 4px no-repeat}#seek::-webkit-slider-thumb{appearance:none;background:var(--gold);height:15px;width:15px;border-radius:99px}
+.hints{gap:clamp(16px,3vw,38px);margin-bottom:14px;text-shadow:0 1px 5px #000}.hints span{gap:9px}.hints svg{width:20px;height:26px}kbd,.keys button{border:1px solid #fff9;border-radius:5px;background:#1c150c66;padding:4px 8px;font:inherit}.keys{display:grid;grid-template-columns:repeat(3,21px);gap:2px}.keys button{width:21px;height:21px;padding:0;touch-action:none}.keys button:first-child{grid-column:2}.keys button:nth-child(2){grid-column:1}.keys button.active{color:#111;background:var(--gold)}
+aside{right:calc(var(--edge) + var(--dock) + 10px);top:var(--edge);width:min(288px,100vw - 2 * var(--edge));padding:17px;font-size:14px;background:#211d18ee;border-radius:19px;line-height:1.6}aside input{width:100%;margin:14px 0}output{float:right;color:var(--gold)}aside div{display:flex;gap:8px;margin-top:9px}aside button{flex:1;height:36px;font-size:14px;padding:0 8px}aside p{font-size:13px;color:#ddd1bf;margin:16px 0 0}#error{top:40%;left:10%;right:10%;text-align:center;background:#191612;padding:20px}
+@media(max-width:700px){.space{display:none!important}strong{font-size:13px;gap:8px}.bar{gap:7px;font-size:12px;padding:4px 10px}.bar button{width:28px}.bar svg{width:20px}.hints{font-size:12px;gap:22px}.keys{grid-template-columns:repeat(3,34px)}.keys button{height:34px;width:34px}}
+@media(max-height:550px){.hints{display:none}}
 
-#overlay{position:fixed;top:calc(3.6vh + 52px);left:var(--edge);z-index:1;pointer-events:none;display:grid;gap:9px;justify-items:start}#hud{background:#17120ed9;color:#e7ded3;border:1px solid #fff2;border-radius:12px;padding:11px 15px;font-size:13px;pointer-events:none;min-width:196px;line-height:1.65}
-#hud div:not([hidden]){display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;white-space:nowrap}#hud b{font:500 14px/1.55 ui-monospace,Menlo,monospace;color:var(--gold);margin-left:20px}
-#panel{max-height:calc(92vh - 128px);overflow:auto;z-index:3}
+#overlay{position:fixed;top:calc(var(--edge) + 46px);left:var(--edge);z-index:1;pointer-events:none;display:grid;gap:9px;justify-items:start}#hud{background:#17120ed9;color:#e7ded3;border:1px solid #fff2;border-radius:12px;padding:7px 11px;font-size:12px;pointer-events:none;min-width:166px;line-height:1.65}
+#hud div:not([hidden]){display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;white-space:nowrap}#hud b{font:500 12px/1.55 ui-monospace,Menlo,monospace;color:var(--gold);margin-left:12px}
+#panel{max-height:calc(100vh - 2 * var(--edge) - 56px);max-height:calc(100dvh - 2 * var(--edge) - 56px);overflow:auto;z-index:3}
 #panel label.toggle{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:14px;cursor:pointer}
 #panel input[type=checkbox]{width:16px;height:16px;margin:0}
 #map{display:block;width:100%;height:auto;margin:0;background:transparent;border-radius:10px;stroke-width:.14}
-#map text{font:1.15px system-ui;fill:#fff8e9;stroke:none}
+#map text{font:1.55px system-ui;fill:#fff8e9;stroke:none}
 #map #wallArc{stroke:var(--gold);stroke-width:.36}
 #map #mapCurtain{stroke:#c0b7ab;stroke-width:.27}
 @media(max-width:700px),(max-height:550px){#hud{padding:6px 10px;font-size:12px;min-width:168px}#hud b{font-size:12px}}
@@ -26,22 +26,56 @@ body.clean:after{display:none}
 html,body{overscroll-behavior:none}#panel{overscroll-behavior:contain}
 
 #notice{position:fixed;z-index:5;top:16%;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:#191510ef;max-width:80vw;overflow-wrap:anywhere;pointer-events:none}
-#restore[hidden]{display:none}
-#cut{display:block;max-width:min(26vw,340px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:#e8ded2;margin-top:3px}
-#swap{border-color:#efc58180;background:#302513d9;color:#ffe0a3}
-#swap:hover{background:#624b2b}
+#restore[hidden]{display:none}#restore{width:100%;color:var(--gold);margin:0 0 14px}
+#cut{display:block;max-width:min(34vw,295px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;color:#e8ded2;margin-top:2px}
+#roomTools{
+ width:var(--dock);flex:none;overflow:hidden;border-radius:14px;
+ border:1px solid #fff3;background:#18140eed;box-shadow:0 3px 16px #0002;
+}
+#planArea{padding:6px 8px 2px}
+#planArea:not([hidden])+#actions{border-top:1px solid #fff2}
+#actions{display:grid;grid-template-columns:repeat(3,1fr);pointer-events:auto}
+#actions button{
+ width:100%;height:38px;border-radius:0;background:transparent;padding:0;border:none;
+ backdrop-filter:none;color:#fff8ee;touch-action:manipulation
+}
+#actions button+button{border-left:1px solid #fff2}
+#actions svg{width:18px;height:18px}
+#actions #swap{color:var(--gold)}
+#actions button:hover,#actions button[aria-expanded="true"]{background:#ffffff18;color:var(--gold)}
+#actions button:focus-visible{outline-offset:-4px}
+#panel .panelHead{align-items:center;justify-content:space-between;margin:0 0 12px;font-weight:550;font-size:15px}
+#closePanel{flex:none;width:32px;height:32px}
+#closePanel svg{width:16px;height:16px}
+@media(max-width:700px),(max-height:600px){
+ body{--dock:128px}
+ #planArea{padding:6px}
+ #actions button{height:36px}
+ #cut{max-width:calc(100vw - var(--dock) - 2 * var(--edge) - 50px)}
+}
+@media(max-width:500px){
+ #panel{right:var(--edge)}
+ header strong svg{display:none}
+ #cut{max-width:calc(100vw - var(--dock) - 2 * var(--edge) - 16px)}
+ #hud{min-width:0;padding:5px 8px;font-size:11px}
+ #hud b{font-size:11px;margin-left:7px}
+}
+@media(max-width:370px){header strong{font-size:11px}}
+@media(max-height:550px){
+ #planArea{padding:3px}
+ #map{height:clamp(80px,29vh,140px)}
+ #map text{display:none}
+}
 body.dropping:before{content:"Drop a video to preview it";position:fixed;inset:14px;z-index:10;display:grid;place-items:center;border:2px dashed var(--gold);border-radius:18px;background:#18130dcc;font-size:22px;pointer-events:none}
-@media(max-width:960px){header button span{display:none}header button{padding:0;width:40px}header{gap:6px}#cut{max-width:36vw}}
-@media(max-width:460px){strong svg{display:none}strong{font-size:12px}header button{width:34px;height:34px}#cut{max-width:32vw;font-size:11px}}
-#planArea{background:#17120ee8;border:1px solid #fff2;border-radius:12px;padding:8px;width:clamp(100px,min(19vw,33vh),196px)}
 body.clean #overlay,body.clean #notice{display:none}
 body.clean canvas{cursor:none}
 #panel .toggle kbd{margin-left:auto;padding:0 7px;border-color:#fff4;font-size:12px}
 #hideHud{width:100%;margin-top:15px}
-@media(max-height:500px){#planArea{width:90px;padding:3px}}
+
 @media(pointer:coarse){
  .keys{grid-template-columns:repeat(3,39px);gap:4px}.keys button{width:39px;height:39px}
  .keys button,.bar button{touch-action:none}
+ #actions button,.bar button{height:42px}
  .hints .space{display:none}
 }
 @media(pointer:coarse) and (max-height:550px){
@@ -50,10 +84,9 @@ body.clean canvas{cursor:none}
  .hints>span:first-child{font-size:0}
  .keys button{font-size:16px}
  .bar{padding:2px 10px}
- #planArea{width:68px}
- #overlay{left:auto;right:var(--edge)}
+
 }
-@media(max-width:370px){header strong{font-size:0}#cut{font-size:11px}}
+
 /* The setup and the controls share one screen, with the room visible behind it. */
 body.guiding :is(header,footer,#overlay,#panel,#notice){visibility:hidden}
 #guide{
@@ -146,20 +179,26 @@ body.guiding :is(header,footer,#overlay,#panel,#notice){visibility:hidden}
  @keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 }
 </style>
-<body><canvas id="room"></canvas><header><strong><svg viewBox="0 0 40 30"><path d="M3 5Q20 9 37 5V25Q20 21 3 25Z"/></svg><span>RSB / Screening room<small id="cut">Original montage</small></span></strong>
+<body><canvas id="room" tabindex="-1" aria-label="Screening room"></canvas><header><strong><svg viewBox="0 0 40 30"><path d="M3 5Q20 9 37 5V25Q20 21 3 25Z"/></svg><span>RSB / Screening room<small id="cut">Original montage</small></span></strong>
 <input id="picker" type="file" hidden accept="video/*,.mov,.mp4,.m4v,.webm">
-<button id="swap" title="Swap video or drop a file into the room" aria-label="Swap video"><svg viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4M20 7l-4 4M4 17l4-4"/></svg><span>Swap video</span></button>
-<button hidden id="restore" title="Restore original montage" aria-label="Restore original montage"><svg viewBox="0 0 24 24"><path d="M4 5v14M20 5L7 12l13 7Z"/></svg><span>Restore original</span></button>
-<button id="reset" title="Reset view (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 0 4-5M4 4v6h6"/></svg><span>Reset view</span></button>
-<button id="settings" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24"><path d="M3 7h10m5 0h3M3 17h3m5 0h10"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg><span>Settings</span></button></header>
-<div id="overlay"><section id="hud" aria-label="Viewing data"><div id="eyeRow"><b id="eyeData"></b>Eye height</div><div id="distanceRow"><b id="distance"></b>Screen distance</div></section><section hidden id="planArea"><svg id="map" viewBox="-1.5 -1.5 24 32.5" aria-label="Floor plan with current location and screen">
+<div id="roomTools">
+<section hidden id="planArea"><svg id="map" viewBox="-1.5 -1.5 24 32.5" aria-label="Floor plan with current location and screen">
 <path d="M4.59 28.58V25.58H0V0H21.05V25.58H16.486V28.58" stroke="#ada497" stroke-width=".28"/>
 <path d="M4.59 25.58H8.09" stroke="#a8cfb5" stroke-dasharray=".3 .25"/>
 <path id="mapCurtain"/><path id="wallArc"/>
 <g id="viewer"><path d="M0 0L2.6 -1.6V1.6Z" fill="#9fcfff55" stroke="none"/><circle r=".48" fill="#9fcfff" stroke="#c3e3ff"/></g>
-<text x="15.25" y="11.2">Screen</text><text x="6.34" y="29.8" text-anchor="middle">3′6″ exit</text><text x="12.45" y="28.1" text-anchor="middle">Curtain</text>
-</svg></section></div>
-<aside hidden id="panel"><label for="height">Person height</label><output id="readout"></output><input type="range" id="height" min="30" max="84" value="72"><small style="display:block;margin-bottom:14px;color:#ddd1bf">Eye level is estimated 4½″ below the top of the head.</small>Center viewing position<div><button id="near">9 ft</button><button id="far">12 ft</button></div><div><button id="exitView">View exit and curtain</button></div><label class="toggle"><input type="checkbox" id="eyeToggle">Eye height<kbd>1</kbd></label>
+<text x="15" y="11.2">Screen</text><text x="5.6" y="29.8" text-anchor="middle">3′6″ exit</text><text x="12.45" y="28.6" text-anchor="middle">Curtain</text>
+</svg></section>
+<div id="actions" role="group" aria-label="Room actions">
+<button id="swap" title="Swap video or drop a file into the room" aria-label="Swap video"><svg viewBox="0 0 24 24"><path d="M3 7h17l-4-4m5 14H4l4 4M20 7l-4 4M4 17l4-4"/></svg></button>
+<button id="reset" aria-label="Reset view" title="Reset view (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 0 4-5M4 4v6h6"/></svg></button>
+<button id="settings" aria-label="Settings" aria-controls="panel" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24"><path d="M3 7h10m5 0h3M3 17h3m5 0h10"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+</div></div></header>
+<div id="overlay"><section id="hud" aria-label="Viewing data"><div id="eyeRow"><b id="eyeData"></b>Eye height</div><div id="distanceRow"><b id="distance"></b>Screen distance</div></section></div>
+<aside hidden id="panel" aria-label="Settings">
+<div class="panelHead">Settings<button id="closePanel" aria-label="Close settings"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<button hidden id="restore" title="Restore original montage" aria-label="Restore original montage"><svg viewBox="0 0 24 24"><path d="M4 5v14M20 5L7 12l13 7Z"/></svg><span>Restore original</span></button>
+<label for="height">Person height</label><output id="readout"></output><input type="range" id="height" min="30" max="84" value="72"><small style="display:block;margin-bottom:14px;color:#ddd1bf">Eye level is estimated 4½″ below the top of the head.</small>Center viewing position<div><button id="near">9 ft</button><button id="far">12 ft</button></div><div><button id="exitView">View exit and curtain</button></div><label class="toggle"><input type="checkbox" id="eyeToggle">Eye height<kbd>1</kbd></label>
 <label class="toggle"><input type="checkbox" id="distanceToggle">Screen distance<kbd>2</kbd></label>
 <label class="toggle"><input type="checkbox" id="planToggle" checked>Minimap<kbd>M</kbd></label>
 <button id="hideHud">Hide entire HUD · C</button>
@@ -536,7 +575,7 @@ function swap(file){
 }
 $('swap').onclick=()=>{panel(false);$('picker').click()};
 $('picker').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)swap(f)};
-$('restore').onclick=()=>swap(null);
+$('restore').onclick=()=>{panel(false);swap(null)};
 window.addEventListener('dragover',e=>{
  if(!e.dataTransfer.types.includes('Files'))return;
  e.preventDefault();if(guide.open){e.dataTransfer.dropEffect='none';return}e.dataTransfer.dropEffect='copy';document.body.classList.add('dropping')
@@ -565,6 +604,7 @@ $('full').onclick=async()=>{
 };
 function panel(open){if(open)$('panel').scrollTop=0;$('panel').hidden=!open;$('settings').setAttribute('aria-expanded',open)}
 $('settings').onclick=()=>panel($('panel').hidden);
+$('closePanel').onclick=()=>{panel(false);$('settings').focus({preventScroll:true})};
 $('reset').onclick=()=>{reset();panel(false)};
 $('exitView').onclick=()=>{x=18.4;z=-6.7;yaw=-1.02;pitch=-.115;panel(false)};
 $('near').onclick=()=>reset(9);$('far').onclick=()=>reset(12);
@@ -673,7 +713,7 @@ function finishGuide(save){
  height();
  guide.close();
  document.body.classList.remove('guiding');
- $('settings').focus({preventScroll:true});
+ canvas.focus({preventScroll:true});
  if(resumeAfterGuide&&video.paused)toggle();
  resumeAfterGuide=false
 }
