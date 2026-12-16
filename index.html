@@ -54,6 +54,97 @@ body.clean canvas{cursor:none}
  #overlay{left:auto;right:var(--edge)}
 }
 @media(max-width:370px){header strong{font-size:0}#cut{font-size:11px}}
+/* The setup and the controls share one screen, with the room visible behind it. */
+body.guiding :is(header,footer,#overlay,#panel,#notice){visibility:hidden}
+#guide{
+ color-scheme:dark;color:#fff9ef;background:#211c17;
+ border:1px solid #fff2;border-radius:24px;box-shadow:0 24px 90px #0007;
+ width:min(790px,calc(100vw - 32px));max-width:none;
+ max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);
+ overflow:auto;overscroll-behavior:contain;padding:0;scrollbar-width:thin
+}
+#guide::backdrop{background:#100b0766;backdrop-filter:blur(5px)}
+#guide[open] form{
+ display:grid;grid-template-columns:1fr 1.05fr;
+ grid-template-areas:"height controls" "start controls";
+ background:linear-gradient(120deg,#35291ee0,transparent 48%);
+ --pad:clamp(22px,3vw,36px);
+}
+#guide button{backdrop-filter:none}
+#setup{grid-area:height;padding:var(--pad) var(--pad) 0}
+#guide .brand{display:flex;align-items:center;gap:11px;font-weight:500;font-size:15px;color:#f0e7d8}
+#guide .brand svg{color:var(--gold);width:32px;height:26px}
+#guide h1{font-size:31px;font-weight:580;letter-spacing:-.035em;line-height:1.12;margin:30px 0 9px}
+#guide p{color:#d6caba;line-height:1.5;font-size:14px;margin:0}
+#sizing{display:flex;justify-content:space-between;align-items:center;margin:26px 0 8px}
+#sizing button,#closeGuide{height:42px;width:42px;padding:0;background:#ffffff09}
+#sizing button:hover,#closeGuide:hover{background:#fff2}
+#sizing button:disabled{opacity:.3;cursor:default}
+#sizing button svg{width:18px;height:18px;stroke-width:2}
+#guideValue{float:none;display:block;text-align:center;font-size:40px;font-weight:500;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#metric{display:block;text-align:center;color:#d6caba;font-size:14px;line-height:1.6}
+#guideHeight{width:100%;display:block;height:30px;margin:0;touch-action:pan-y;appearance:none;-webkit-appearance:none;outline:none;
+ background:linear-gradient(to right,var(--gold) var(--position),#756657 var(--position)) center/100% 5px no-repeat}
+#guideHeight::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--gold)}
+#guideHeight::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--gold);border:0}
+#guideHeight:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #211c17,0 0 0 5px #ffe0a6}
+#guideHeight:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #211c17,0 0 0 5px #ffe0a6}
+#guide .rangeEnds{display:flex;justify-content:space-between;font-size:12px;color:#c6b9a8}
+#guideActions{grid-area:start;padding:26px var(--pad) var(--pad);align-self:end}
+#enterRoom{background:var(--gold);color:#241a0a;font-size:16px;font-weight:600;width:100%;height:48px;border:none;gap:12px}
+#enterRoom svg{width:20px;stroke-width:2}
+#enterRoom:hover{background:#ffd181}
+#closeGuide{position:absolute;top:16px;right:16px;height:34px;width:34px;color:#e4d9cb;border-color:transparent}
+#closeGuide svg{width:17px}
+#guideControls{grid-area:controls;background:#0e0a062b;border-left:1px solid #fff1;padding:var(--pad);display:flex;flex-direction:column}
+#guideControls h2{margin:0 0 14px;font-size:19px;line-height:26px;font-weight:550;letter-spacing:-.01em}
+#guideControls dl{margin:0;display:grid;flex:1}
+#guideControls dl div{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;font-size:14px}
+#guideControls dl div+div{border-top:1px solid #ffffff12}
+#guideControls dt{flex:none}
+#guideControls dd{margin:0;display:flex;gap:4px;align-items:center;color:#ded4c5;text-align:right;justify-content:flex-end;flex-wrap:wrap;font-size:13px}
+#guide kbd{background:#ffffff08;border:1px solid #ffffff32;border-bottom-width:2px;color:#fff7ea;min-width:25px;padding:3px 6px;line-height:17px;text-align:center;border-radius:6px;font:500 13px/17px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#guideControls .keyOr{margin:0 3px;color:#c3b6a4}
+#guideControls .touchHelp{display:none}
+#guideControls p{margin-top:15px;font-size:13px}
+#guideControls p b{font-weight:500;color:var(--gold)}
+#panel #openGuide{margin-top:10px;width:100%;color:var(--gold)}
+@media(pointer:coarse){
+ #guideControls .touchHelp{display:grid}
+ #guideControls .keyHelp{display:none}
+}
+@media(max-width:710px){
+ #guide{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:20px}
+ #guide[open] form{grid-template-columns:1fr;grid-template-areas:"height" "controls" "start";--pad:22px}
+ #guide h1{font-size:26px;margin:18px 0 6px}
+ #guide .brand{font-size:14px}
+ #guide .brand svg{width:28px}
+ #guideValue{font-size:33px}
+ #sizing{margin:12px 0 0}
+ #guideControls{border:0;background:transparent;padding:18px var(--pad) 0}
+ #guideControls h2{font-size:17px;margin-bottom:6px}
+ #guideControls dl div{min-height:35px;font-size:13px}
+ #guideControls p{margin-top:10px}
+ #guideActions{padding:16px var(--pad) var(--pad)}
+ #guide p{font-size:13px}
+ #guideControls dd{font-size:12px}
+ #guideControls .keyHelp .extraKeys{display:none}
+}
+@media(min-width:711px) and (max-height:490px){
+ #guide[open] form{--pad:18px}
+ #guide h1{font-size:25px;margin:14px 0 6px}
+ #guideControls h2{margin-bottom:6px}
+ #guideControls dl div{min-height:32px}
+ #sizing{margin:8px 0 0}
+ #guideValue{font-size:30px}
+ #guideActions{padding-top:14px}
+ #enterRoom{height:42px}
+ #guideControls p{margin-top:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #guide[open]{animation:arrive .22s ease-out}
+ @keyframes arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+}
 </style>
 <body><canvas id="room"></canvas><header><strong><svg viewBox="0 0 40 30"><path d="M3 5Q20 9 37 5V25Q20 21 3 25Z"/></svg><span>RSB / Screening room<small id="cut">Original montage</small></span></strong>
 <input id="picker" type="file" hidden accept="video/*,.mov,.mp4,.m4v,.webm">
@@ -68,14 +159,56 @@ body.clean canvas{cursor:none}
 <g id="viewer"><path d="M0 0L2.6 -1.6V1.6Z" fill="#9fcfff55" stroke="none"/><circle r=".48" fill="#9fcfff" stroke="#c3e3ff"/></g>
 <text x="15.25" y="11.2">Screen</text><text x="6.34" y="29.8" text-anchor="middle">3′6″ exit</text><text x="12.45" y="28.1" text-anchor="middle">Curtain</text>
 </svg></section></div>
-<aside hidden id="panel"><label for="height">Person height</label><output id="readout"></output><input type="range" id="height" min="30" max="84" value="72"><small style="display:block;margin-bottom:14px;color:#ddd1bf">Eye level is estimated 4½″ below the top of the head.</small>Center viewing position<div><button id="near">9 ft</button><button id="far">12 ft</button></div><div><button id="exitView">View exit and curtain</button></div><label class="toggle"><input type="checkbox" id="eyeToggle" checked>Eye height<kbd>1</kbd></label>
-<label class="toggle"><input type="checkbox" id="distanceToggle" checked>Screen distance<kbd>2</kbd></label>
-<label class="toggle"><input type="checkbox" id="planToggle">Minimap<kbd>M</kbd></label>
+<aside hidden id="panel"><label for="height">Person height</label><output id="readout"></output><input type="range" id="height" min="30" max="84" value="72"><small style="display:block;margin-bottom:14px;color:#ddd1bf">Eye level is estimated 4½″ below the top of the head.</small>Center viewing position<div><button id="near">9 ft</button><button id="far">12 ft</button></div><div><button id="exitView">View exit and curtain</button></div><label class="toggle"><input type="checkbox" id="eyeToggle">Eye height<kbd>1</kbd></label>
+<label class="toggle"><input type="checkbox" id="distanceToggle">Screen distance<kbd>2</kbd></label>
+<label class="toggle"><input type="checkbox" id="planToggle" checked>Minimap<kbd>M</kbd></label>
 <button id="hideHud">Hide entire HUD · C</button>
-<p>Use arrow keys or WASD to walk. Scroll with two fingers or drag to look. Q / E turn. Press C or tap the room to restore a hidden HUD.</p></aside>
+<button id="openGuide" aria-haspopup="dialog">Height &amp; controls</button><p>Press C or tap the room to restore a hidden HUD.</p></aside>
 <footer><div class="hints"><span><div class="keys"><button data-key="w" aria-label="Forward">↑</button><button data-key="a" aria-label="Left">←</button><button data-key="s" aria-label="Back">↓</button><button data-key="d" aria-label="Right">→</button></div>Move</span><span><svg viewBox="0 0 28 38"><rect x="3" y="2" width="22" height="34" rx="11"/><path d="M14 2v13M3 15h22M14 7v4" /></svg><span id="lookHelp">Two-finger scroll to look</span></span><span class="space"><kbd>Space</kbd>Play / pause</span></div>
 <div class="bar"><button id="play" title="Play"></button><time id="time">0:00</time><input id="seek" type="range" min="0" max="153.278" step=".01" value="0" aria-label="Video position"><time id="duration">2:33</time><button id="audio" title="Mute"></button><button id="full" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div></footer>
 <div id="notice" role="status" hidden></div><div id="error" hidden></div><video id="movie" hidden playsinline preload="auto"></video>
+<dialog id="guide" aria-labelledby="heightQuestion" aria-describedby="heightHint">
+ <form id="guideForm">
+  <section id="setup">
+   <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 30"><path d="M3 5Q20 9 37 5V25Q20 21 3 25Z"/></svg>RSB / Screening room</div>
+   <h1 id="heightQuestion"><label for="guideHeight">How tall are you?</label></h1>
+   <p id="heightHint">Set your full height. We’ll place your eyes about 4½ inches lower.</p>
+   <div id="sizing">
+    <button type="button" id="shorter" aria-label="Decrease height by one inch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+    <div><output id="guideValue" for="guideHeight"></output><span id="metric"></span></div>
+    <button type="button" id="taller" aria-label="Increase height by one inch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+   </div>
+   <input type="range" id="guideHeight" step="1" aria-describedby="heightHint">
+   <div class="rangeEnds" aria-hidden="true"><span>2′ 6″</span><span>7′ 0″</span></div>
+  </section>
+  <section id="guideControls" aria-labelledby="controlsTitle">
+   <h2 id="controlsTitle">Room controls</h2>
+   <dl class="keyHelp">
+    <div><dt>Walk</dt><dd><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span class="extraKeys keyOr">or</span><kbd class="extraKeys">WASD</kbd></dd></div>
+    <div><dt>Look around</dt><dd>Drag or scroll with two fingers</dd></div>
+    <div><dt>Play / pause</dt><dd><kbd>Space</kbd></dd></div>
+    <div><dt>Reset view</dt><dd><kbd>R</kbd></dd></div>
+    <div><dt>Minimap</dt><dd><kbd>M</kbd></dd></div>
+    <div><dt>Eye height / distance</dt><dd><kbd>1</kbd><span class="keyOr">/</span><kbd>2</kbd></dd></div>
+    <div><dt>Hide / show controls</dt><dd><kbd>C</kbd></dd></div>
+   </dl>
+   <dl class="touchHelp">
+    <div><dt>Walk</dt><dd>Hold the arrow buttons</dd></div>
+    <div><dt>Look around</dt><dd>Drag across the room</dd></div>
+    <div><dt>Play / pause</dt><dd>Tap the playback button</dd></div>
+    <div><dt>Reset view</dt><dd>Tap the circular arrow</dd></div>
+    <div><dt>Minimap and measurements</dt><dd>Settings</dd></div>
+    <div><dt>Hide controls</dt><dd>Settings → Hide entire HUD</dd></div>
+    <div><dt>Restore controls</dt><dd>Tap the room</dd></div>
+   </dl>
+   <p>This browser remembers your height. For a new viewer, open <b>Settings → Height &amp; controls</b>.</p>
+  </section>
+  <div id="guideActions">
+   <button id="enterRoom" type="submit"><span id="enterLabel">Enter room</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+  <button id="closeGuide" type="button" aria-label="Close without changing height" title="Close without changing height"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ </form>
+</dialog>
 <script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -406,11 +539,12 @@ $('picker').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)swap(f
 $('restore').onclick=()=>swap(null);
 window.addEventListener('dragover',e=>{
  if(!e.dataTransfer.types.includes('Files'))return;
- e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('dropping')
+ e.preventDefault();if(guide.open){e.dataTransfer.dropEffect='none';return}e.dataTransfer.dropEffect='copy';document.body.classList.add('dropping')
 });
 window.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dropping')});
 window.addEventListener('drop',e=>{
  e.preventDefault();document.body.classList.remove('dropping');
+ if(guide.open)return;
  if(e.dataTransfer.files.length!==1)return notice('Drop one video at a time.');
  panel(false);swap(e.dataTransfer.files[0])
 });
@@ -447,13 +581,19 @@ function syncHud(){
  $('distanceRow').hidden=!$('distanceToggle').checked;
  $('hud').hidden=$('eyeRow').hidden&&$('distanceRow').hidden;
  $('planArea').hidden=!$('planToggle').checked;
- try{localStorage.setItem('rsb.hud',JSON.stringify(hudItems.map(id=>$(id).checked)))}catch{}
+
 }
 try{
- const saved=JSON.parse(localStorage.getItem('rsb.hud'));
- hudItems.forEach((id,i)=>{if(typeof saved?.[i]==='boolean')$(id).checked=saved[i]})
+ // The previous version wrote its defaults on every load, even when untouched.
+ const saved=JSON.parse(localStorage.getItem('rsb.hud.v2')||localStorage.getItem('rsb.hud'));
+ if(Array.isArray(saved)&&(localStorage.getItem('rsb.hud.v2')!==null||JSON.stringify(saved)!=='[true,true,false]')){
+  hudItems.forEach((id,i)=>{if(typeof saved[i]==='boolean')$(id).checked=saved[i]})
+ }
 }catch{}
-hudItems.forEach(id=>$(id).onchange=syncHud);
+hudItems.forEach(id=>$(id).onchange=()=>{
+ syncHud();
+ try{localStorage.setItem('rsb.hud.v2',JSON.stringify(hudItems.map(id=>$(id).checked)))}catch{}
+});
 syncHud();
 function toggleHud(){
  panel(false);document.activeElement.blur();
@@ -475,17 +615,84 @@ function updateData(){
  if(reading!==previousDistance){$('distance').textContent=reading;previousDistance=reading}
  if(!$('planArea').hidden&&!document.body.classList.contains('clean'))$('viewer').setAttribute('transform','translate('+(-z)+' '+x+') rotate('+(-yaw*180/PI)+')')
 }
+// Save only the chosen height on this device. The guide can still run if storage is blocked.
+const personHeight=$('height'), guide=$('guide'), guideHeight=$('guideHeight');
+const heightKey='rsb.personInches';
+let resumeAfterGuide=false;
 function height(){
- const person=+$('height').value, eye=person-4.5;
+ const person=personHeight.valueAsNumber, eye=person-4.5;
  $('readout').value=feet(person/12);
+ personHeight.setAttribute('aria-valuetext',feet(person/12));
  camera.position.y=eye/12;
  $('eyeData').textContent=feet(Math.floor(eye)/12).replace('″','½″')
 }
-$('height').oninput=height;height();
+function rememberHeight(){
+ try{localStorage.setItem(heightKey,personHeight.value)}catch{}
+}
+personHeight.oninput=height;
+personHeight.onchange=rememberHeight;
+let savedHeight=0;
+try{savedHeight=Number(localStorage.getItem(heightKey))}catch{}
+const returning=Number.isInteger(savedHeight)&&savedHeight>=+personHeight.min&&savedHeight<=+personHeight.max;
+if(returning)personHeight.value=savedHeight;
+height();
+guideHeight.min=personHeight.min;
+guideHeight.max=personHeight.max;
+function previewHeight(){
+ const inches=guideHeight.valueAsNumber;
+ const label=feet(inches/12), metric=Math.round(inches*2.54)+' cm';
+ guideHeight.style.setProperty('--position',100*(inches-guideHeight.min)/(guideHeight.max-guideHeight.min)+'%');
+ $('guideValue').value=label;
+ $('metric').textContent=metric;
+ guideHeight.setAttribute('aria-valuetext',label+' / '+metric);
+ $('shorter').disabled=inches===+guideHeight.min;
+ $('taller').disabled=inches===+guideHeight.max;
+ camera.position.y=(inches-4.5)/12
+}
+function openGuide(firstVisit=false){
+ if(guide.open)return;
+ panel(false);
+ document.body.classList.remove('clean','dropping');
+ for(const keyName in keys)key(keyName,0);
+ drag=null;
+ resumeAfterGuide=!video.paused;
+ video.pause();
+ guideHeight.value=personHeight.value;
+ previewHeight();
+ $('enterLabel').textContent=firstVisit?'Enter room':'Back to room';
+ document.body.classList.add('guiding');
+ guide.showModal();
+ guideHeight.focus({preventScroll:true});
+ guide.scrollTop=0
+}
+function finishGuide(save){
+ if(save){
+  personHeight.value=guideHeight.value;
+  rememberHeight()
+ }
+ height();
+ guide.close();
+ document.body.classList.remove('guiding');
+ $('settings').focus({preventScroll:true});
+ if(resumeAfterGuide&&video.paused)toggle();
+ resumeAfterGuide=false
+}
+$('openGuide').onclick=()=>openGuide();
+$('shorter').onclick=()=>{guideHeight.stepDown();previewHeight()};
+$('taller').onclick=()=>{guideHeight.stepUp();previewHeight()};
+guideHeight.oninput=previewHeight;
+$('guideForm').onsubmit=e=>{e.preventDefault();finishGuide(true)};
+$('closeGuide').onclick=()=>finishGuide(false);
+guide.oncancel=e=>{e.preventDefault();finishGuide(false)};
 let keys={},drag=null;
 const names={arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'};
 function key(k,b){keys[k]=b;document.querySelector('[data-key="'+k+'"]')?.classList.toggle('active',!!b)}
 onkeydown=e=>{let k=e.key.toLowerCase();if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(guide.open){
+  if(k==='enter'&&e.target===guideHeight){e.preventDefault();finishGuide(true)}
+  return
+ }
+ if(k==='?'&&!e.repeat){e.preventDefault();openGuide();return}
  if(k==='escape'){panel(false);document.body.classList.remove('clean')}if((k==='c'||k==='h')&&!e.repeat)toggleHud();
  if(!e.repeat&&['1','2','m'].includes(k))$({'1':'eyeToggle','2':'distanceToggle','m':'planToggle'}[k]).click();
  if(e.target.tagName==='INPUT'&&names[k])return;
@@ -495,7 +702,7 @@ onkeydown=e=>{let k=e.key.toLowerCase();if(e.ctrlKey||e.metaKey||e.altKey)return
 onkeyup=e=>{let k=e.key.toLowerCase();if(names[k]||['w','a','s','d','q','e'].includes(k))key(names[k]||k,0)};
 onblur=()=>{for(let k in keys)key(k,0);drag=null};
 for(let b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);key(b.dataset.key,1)};b.onlostpointercapture=()=>key(b.dataset.key,0)}
-for(let r of document.querySelectorAll('input'))r.onpointerup=()=>r.blur();
+for(let r of document.querySelectorAll('input:not(#guideHeight)'))r.onpointerup=()=>r.blur();
 const canvas=$('room');
 canvas.onpointerdown=e=>{
  if(drag)return;
@@ -516,7 +723,7 @@ canvas.onpointerup=e=>{
 };
 canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
 window.addEventListener('wheel',e=>{
- if(e.ctrlKey||e.metaKey||e.target.closest('#panel,header,.bar'))return;
+ if(guide.open||e.ctrlKey||e.metaKey||e.target.closest('#panel,header,.bar'))return;
  e.preventDefault();
  const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
  const gain=unit*.0012;
@@ -524,7 +731,8 @@ window.addEventListener('wheel',e=>{
  pitch=clamp(pitch-e.deltaY*gain,-1.45,1.45);
 },{passive:false});
 let last=performance.now();
-if(renderer.software)notice('Lightweight view · Software rendering',3500);
+if(!returning)openGuide(true);
+if(renderer.software&&!guide.open)notice('Lightweight view · Software rendering',3500);
 function render(now){
  let dt=min(.05,(now-last)/1000);last=now;
  let f=(keys.w||0)-(keys.s||0),s=(keys.d||0)-(keys.a||0),speed=dt*4.6/max(1,hypot(f,s));
